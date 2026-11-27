@@ -14,7 +14,7 @@ import analysis as an
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
-st.metric(f"Latest year ({annual.index[-1]})", f"{annual[crop].iloc[-1]:,.0f} MT")
+st.set_page_config(page_title="Agusan del Sur Corn Dashboard", page_icon="🌽", layout="wide")
 
 
 @st.cache_data
@@ -87,7 +87,7 @@ with tabs[0]:
     annual = an.annual_table(df)
     st.subheader(f"Annual total, {crop} (MT)")
     if crop in annual:
-        st.metric("Latest year", f"{annual[crop].iloc[-1]:,.0f} MT", help=f"Year {annual.index[-1]}")
+        st.metric(f"Latest year ({annual.index[-1]})", f"{annual[crop].iloc[-1]:,.0f} MT")
     st.subheader("Summary statistics (quarterly MT)")
     if len(series):
         st.dataframe(series.describe().round(1).to_frame("Production_MT"))
@@ -162,7 +162,7 @@ with tabs[4]:
     st.plotly_chart(fig)
     st.write(f"{len(fl)} of {len(an_df)} quarters flagged. Try several thresholds, since the result depends on the setting.")
     if len(fl):
-        st.dataframe(fl[["Period", "Production_MT", "Typical_for_quarter_MT", "Score", "Direction"]].round(1))
+        st.dataframe(fl[["Period", "Production_MT", "Typical_for_quarter_MT", "Score", "Direction"]].round(1).reset_index(drop=True))
 
 # --------------------------------------------------------------- Forecast
 with tabs[5]:
