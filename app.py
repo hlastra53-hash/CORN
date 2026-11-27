@@ -14,7 +14,7 @@ import analysis as an
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
-st.set_page_config(page_title="Agusan del Sur Corn Dashboard", page_icon="🌽", layout="wide")
+st.metric(f"Latest year ({annual.index[-1]})", f"{annual[crop].iloc[-1]:,.0f} MT")
 
 
 @st.cache_data
